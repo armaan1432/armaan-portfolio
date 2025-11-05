@@ -5,7 +5,7 @@ import ReelGrid from "../components/Reel"; // 🎞 3D film reels
 import Laptop from "../components/Laptop"; // 💻 3D laptop
 import Pen from "../components/Pen"; // ✒️ 3D pen
 
-// Hero videos
+// Hero videos in public/videos
 const heroVideos = ["/videos/h1.mp4", "/videos/h2.mp4", "/videos/h3.mp4"];
 
 // Sections data
@@ -73,9 +73,14 @@ export default function LandingPage() {
   const [hoveredText, setHoveredText] = useState(null);
   const videoRef = useRef(null);
 
+  // Go to next video
   const goNext = () => setIdx((i) => (i + 1) % heroVideos.length);
-  const goPrev = () => setIdx((i) => (i - 1 + heroVideos.length) % heroVideos.length);
 
+  // Go to previous video
+  const goPrev = () =>
+    setIdx((i) => (i - 1 + heroVideos.length) % heroVideos.length);
+
+  // Play video from start whenever idx changes
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
@@ -97,17 +102,17 @@ export default function LandingPage() {
         />
 
         {/* Overlay navigation */}
-        <div className="absolute inset-0 flex items-center justify-between px-6 sm:px-8 bg-black/20">
+        <div className="absolute inset-0 flex items-center justify-between px-8 bg-black/20">
           <button
             onClick={goPrev}
-            className="text-white text-4xl sm:text-6xl font-bold hover:scale-110 transition-transform duration-200"
+            className="text-white text-6xl font-bold hover:scale-110 transition-transform duration-200"
             aria-label="Previous video"
           >
             ←
           </button>
           <button
             onClick={goNext}
-            className="text-white text-4xl sm:text-6xl font-bold hover:scale-110 transition-transform duration-200"
+            className="text-white text-6xl font-bold hover:scale-110 transition-transform duration-200"
             aria-label="Next video"
           >
             →
@@ -115,11 +120,11 @@ export default function LandingPage() {
         </div>
 
         {/* Dots */}
-        <div className="absolute bottom-6 sm:bottom-8 w-full flex justify-center gap-2">
+        <div className="absolute bottom-8 w-full flex justify-center gap-2">
           {heroVideos.map((_, i) => (
             <div
               key={i}
-              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${
+              className={`w-3 h-3 rounded-full ${
                 i === idx ? "bg-white" : "bg-white/50"
               }`}
             />
@@ -127,18 +132,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* SECTIONS */}
+      {/* FULL-PAGE SECTIONS */}
       {sections.map((sec, i) => (
         <section
           key={i}
-          className={`min-h-screen flex flex-col-reverse md:flex-row items-center justify-center p-6 sm:p-10 relative ${
+          className={`min-h-screen flex flex-col md:flex-row items-center justify-center p-0 relative ${
             i % 2 === 0 ? "bg-[#662700]" : "bg-[#3F0E00] md:flex-row-reverse"
           }`}
         >
-          {/* Text Content */}
-          <div className="flex-1 w-full flex flex-col justify-center text-center md:text-left relative md:p-6 lg:p-10">
+          {/* Text content */}
+          <div className="flex-1 p-10 flex flex-col justify-center relative">
+            {/* Heading */}
             <h2
-              className="bbh-sans-hegarty text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 flex justify-center md:justify-start items-center gap-4 cursor-pointer flex-wrap"
+              className="bbh-sans-hegarty text-6xl sm:text-8xl font-bold mb-6 flex items-center gap-6 cursor-pointer"
               style={{
                 color: hoveredTitle === i ? "#ffb366" : "#ffffff",
                 transition: "color 0.2s ease",
@@ -148,15 +154,16 @@ export default function LandingPage() {
             >
               {sec.title}
 
+              {/* 3D Components beside headings */}
               {sec.title === "Website Development" && (
-                <Laptop width={120} height={120} />
+                <Laptop width={200} height={200} />
               )}
               {sec.title === "Hip Hop Tracks" && <VinylRecord />}
               {sec.title === "Content Writing" && <Pen />}
             </h2>
 
             <p
-              className="oswald-body text-base sm:text-lg lg:text-xl leading-relaxed mt-2 md:mt-4 whitespace-pre-line cursor-pointer"
+              className="oswald-body text-lg sm:text-xl leading-relaxed mt-2 md:mt-4 whitespace-pre-line cursor-pointer"
               style={{
                 color: hoveredText === i ? "#ffb366" : "#ffffff",
                 transition: "color 0.2s ease",
@@ -167,19 +174,20 @@ export default function LandingPage() {
               {sec.text}
             </p>
 
+            {/* ReelGrid for About Me */}
             {sec.title === "About Me" && (
-              <div className="absolute top-0 right-2 md:-right-[220px] w-[120px] h-[80px] sm:w-[160px] sm:h-[100px] md:w-[200px] md:h-[120px] hidden md:block">
+              <div className="absolute top-0 -right-[220px] w-[200px] h-[120px]">
                 <ReelGrid />
               </div>
             )}
           </div>
 
-          {/* Image */}
+          {/* Image smaller & centered vertically */}
           <Link
             to={sec.link}
-            className="flex-1 w-full flex justify-center items-center group my-6 md:my-0"
+            className="flex-1 flex justify-center items-center group"
           >
-            <div className="relative w-[70vw] sm:w-[50vw] md:w-[25vw] max-w-[320px] aspect-[9/16] overflow-hidden rounded-lg flex items-center justify-center">
+            <div className="relative w-[25vw] max-w-[300px] aspect-[9/16] overflow-hidden rounded-lg flex items-center justify-center my-auto">
               <img
                 src={sec.img}
                 alt={sec.title}
